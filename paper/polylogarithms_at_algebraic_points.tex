@@ -1,0 +1,1646 @@
+\documentclass[11pt,letterpaper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,hmargin=1.125in,top=1.06in,bottom=1.03in,headheight=12pt,headsep=11pt,footskip=25pt]{geometry}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={On the Algebraic Independence of Polylogarithms at Algebraic Points},pdfauthor={Adrien Fradin and Abderrahim Bendahi},pdfsubject={Number theory},pdfkeywords={polylogarithms, algebraic independence, multiple zeta values, period conjecture}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\Ks}{K_*}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\emergencystretch=1.3em
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=8000 \widowpenalty=8000
+
+\begin{document}
+\pagestyle{headings}
+\markboth{Algebraic independence of polylogarithms at algebraic points}{Algebraic independence of polylogarithms at algebraic points}
+\thispagestyle{plain}
+\pdfbookmark[0]{On the Algebraic Independence of Polylogarithms at Algebraic Points}{title}
+\vspace*{1.55em}
+\begingroup\centering
+{\Large\bfseries On the Algebraic Independence of\\[.22em]
+Polylogarithms at Algebraic Points\par}
+\vspace{.78em}
+\begin{minipage}[t]{.48\linewidth}\centering
+{\large Adrien Fradin}\\[1pt]
+{\small Institut Polytechnique de Paris}\\
+{\small\ttfamily\href{mailto:adrien.fradin@ip-paris.fr}{adrien.fradin@ip-paris.fr}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+{\large Abderrahim Bendahi}\\[1pt]
+{\small ETH Zürich}\\
+{\small\ttfamily\href{mailto:abderrahim.bendahi@inf.ethz.ch}{abderrahim.bendahi@inf.ethz.ch}}
+\end{minipage}\par
+\vspace{.65em}
+December 13, 2026\par
+\endgroup
+\vspace{1.25em}
+\noindent\hfill\begin{minipage}{.84\linewidth}\footnotesize
+\textsc{Abstract.}
+We study classical polylogarithms at algebraic points over a field containing all multiple zeta values. We assume the period orbit, realization and density statements specified in Section~\ref{sec:inputs}. At each nonzero point other than a root of unity, the values from order four onwards are algebraically independent. We determine when this holds from order two or three. For several points, all polynomial relations follow from affine linear relations within individual orders. We compute their ranks using Kummer classes and regulators. We also exhibit values of every depth $d+1$ that are algebraically independent over all multiple polylogarithms of depth at most $d$ at algebraic arguments.
+\end{minipage}\hfill\null\par
+\vspace{1.3em}
+
+\section{Introduction}
+For $|z|<1$ and $n\ge1$ put
+\[
+ \Li_n(z)=\sum_{j\ge1}\frac{z^j}{j^n}.
+\]
+At other points we use analytic continuation, with a common path for the different orders. At $z=1$ the series for $n>1$ gives $\zeta(n)$. At $z=1/2$ the first three values can also be expressed in terms of logarithms and zeta values. For instance, by \cite{Lewin},
+\[
+ \Li_3(1/2)=\tfrac78\zeta(3)-\tfrac12\zeta(2)\log 2+\tfrac16\log^3 2 .
+\]
+At what order does the sequence begin to contribute algebraically independent numbers, even if we allow all multiple zeta values as coefficients?
+
+Write $k=\overline{\Q}\subset\C$. Let $\Ks$ be the algebraic closure in $\C$ of the field generated over $k$ by all pure geometric periods, all periods of $1$-motives, all multiple zeta values and all periods of single extensions between Tate objects over number fields. Thus $\Ks$ contains $\pi$, all logarithms of algebraic numbers and all gamma values at positive rational arguments. In Section~\ref{sec:inputs} we specify the geometric systems and arithmetic hypotheses. \emph{All numerical independence results in this paper are conditional on the indicated inputs.}
+
+\begin{mainthm}\label{thm:A}
+Assume \textup{(O), (R), (M)}. For $z\in k\setminus\{0,1\}$ define
+\[
+ \nu(z)=
+ \begin{cases}
+ \infty & \text{if $z$ is a root of unity},\\
+ 2 & \text{if $z$ and $1-z$ are multiplicatively independent},\\
+ 3 & \text{otherwise, if $\Q(z)$ has a nonreal embedding},\\
+ 4 & \text{in the remaining case}.
+ \end{cases}
+\]
+Then $\Li_j(z)\in\Ks$ for $1\le j<\nu(z)$, and the values $\Li_j(z)$ with $j\ge\nu(z)$ are algebraically independent over $\Ks$.
+\end{mainthm}
+
+At $1/2$ the displayed trilogarithm identity gives the last reduction: $\Li_4(1/2),\Li_5(1/2),\ldots$ are jointly algebraically independent over $\Ks$. In contrast, $\nu(1/3)=2$.
+
+The threshold can be three even at a real point. Let $\alpha$ be the real root of $X^3+X-1$. This cubic is irreducible and has two nonreal roots. Since $1-\alpha=\alpha^3$, we have $\nu(\alpha)=3$.
+
+A separate classification at each point leaves open the relations between points. For example, both summands on the left in Euler's identity
+\[
+  \Li_2(1/3)+\Li_2(2/3)=\frac{\pi^2}{6}-\log(1/3)\log(2/3)
+\]
+are transcendental over $\Ks$ by Theorem~\ref{thm:A}, yet their sum belongs to $\Ks$. Does this dependence persist in higher orders?
+\begin{mainthm}\label{thm:B}
+Assume \textup{(O), (R), (M)}. For any finite list of classical polylogarithms at algebraic arguments, the ideal of polynomial relations over $\Ks$ is generated by affine linear relations, each involving just one order. After omitting order one, the values at $0$ and the convergent values at $1$, write $z_1,\ldots,z_s$ for the distinct arguments and put $A_n=\{i:\Li_n(z_i)\text{ occurs in the list}\}$. Its transcendence degree over $\Ks$ is
+\begin{equation}\label{eq:fullrank}
+ \sum_{n\ge2}\dim \operatorname{pr}_{A_n}J_n ,
+\end{equation}
+where $J_n$ is the space computed by the recursion in Section~\ref{sec:regulator}.
+\end{mainthm}
+For $1/3$ and $2/3$, the recursion starts with the line spanned by $(1,-1)$. The two logarithmic classes are independent, so at the next order the line expands to the whole plane and remains so thereafter. Thus the two points contribute one independent value at order two and two at every subsequent order. The recursion involves regulators at the embeddings of a number field. It is an exact rank formula, not a test for exact vanishing by numerical approximation.
+
+We now bound the depth of the periods allowed as coefficients and let their weight grow without bound. The field $D_d$ of Section~\ref{sec:depth} contains all pure periods, all $1$-periods and all multiple polylogarithms of depth at most $d$ with algebraic arguments, with the regularizations specified there. Already $D_1$ contains all the classical polylogarithms in Theorems~\ref{thm:A} and~\ref{thm:B}. Which values of depth two remain transcendental over this field? We use increasing indices in multiple zeta values, so that $\zeta(3,5)=\sum_{0<j<l}j^{-3}l^{-5}$.
+\begin{mainthm}\label{thm:C}
+Assume \textup{(O), (R), (Z)}. Fix an odd integer $a\ge3$ and an integer $d\ge1$. The numbers
+\[
+ \zeta(\underbrace{a,\ldots,a}_{r},m),
+ \qquad r\ge d,\qquad m>a\ \text{odd},
+\]
+are algebraically independent over $D_d$. One may adjoin, simultaneously, the numbers
+\begin{equation}\label{eq:sums}
+ \sum_{0<k_1<\cdots<k_h}
+ \frac{p^{-k_h}}{k_1^{n_1}\cdots k_h^{n_h}},
+ \qquad p\ \text{an odd prime},\quad h>d,\quad 2\le n_1<\cdots<n_h .
+\end{equation}
+\end{mainthm}
+In particular, $\zeta(3,5)$ and the sums $\sum_{0<j<l}p^{-l}/(j^2 l^3)$ are jointly algebraically independent over a field containing every classical polylogarithm at every algebraic point. Both families attain the first depth outside the coefficient field.
+
+\subsection{Prior work and method}
+OpenAI's work on odd zeta values \cite{OAI-Z} applies an arithmetic orbit theorem \cite{OAI-O} to the mixed Tate category over $\Z$. Zhang \cite[Theorem 3.1]{Zhang} combines prime logarithms with the odd zeta values using a fixed-line criterion. We need the orbit statement for systems taken \emph{together}, since the coefficients in a putative relation can themselves be periods. The results below do not follow formally from the fixed-line test for each separate system.
+
+The motivic inputs include the groupoids of Deligne and Goncharov \cite{DG,Gon}, the polylogarithm motive of Dupont and Fresán \cite{DF}, and the bases of Brown and Deligne \cite{Brown12,Deligne}. Recent work of Kupers, Rudenko and Sierra \cite{KRS} concerns generation by motivic multiple polylogarithms. Goel \cite{Goel,Goel-Ab} treats mixed Tate period injectivity and disjointness from abelian periods, and Long and Le Blanc \cite{LL} study exponential extensions of period fields. We use the arithmetic inputs of these preprints only as specified below. Our question is which coordinates can move while a given field of periods is held fixed.
+
+The first step is to split the weights in the \emph{joint} arithmetic group. This permits us to lift a bracket that detects a target period and to check that the same bracket vanishes on the coefficient systems. For classical polylogarithms the derived Lie algebra consists of translations. The analytic point in Theorem~\ref{thm:A} is that, even if the dilogarithm symbol vanishes, a direction of degree two or three must occur. For Theorem~\ref{thm:B} we recover all the missing directions by the regulator. For Theorem~\ref{thm:C} we use the fact that a nontrivial infinitesimal cut of length at least two must consume a nonzero letter.
+
+Section~\ref{sec:regulator} proves Theorem~\ref{thm:B} and deduces Theorem~\ref{thm:A}. Sections~\ref{sec:symbol}--\ref{sec:binary} enlarge the coefficient field to obtain a rational rank formula under \textup{(O), (R)} alone. Sections~\ref{sec:depth} and~\ref{sec:mzv} prove Theorem~\ref{thm:C}. After a sixth-root example, Section~\ref{sec:general} returns to $\Ks$ and determines the relative group for general mixed Tate periods.
+
+\section{Arithmetic inputs and relative orbits}\label{sec:inputs}
+All fields are subfields of $\C$ when we discuss numerical periods. We write $T=2\pi i$ and $\acl$ for algebraic closure in $\C$. Throughout, a system is a finite compatible diagram of geometric realizations over a number field, with its Betti marking, de Rham comparison, dyadic realization and increasing weight filtration. A diagram can be replaced by the direct sum of its vertices with the specified maps. We use cohomological weights, so $\Q(-j)$ has weight $2j$ and period $T^j$.
+
+\subsection{Hypotheses}
+We state precisely which arithmetic assertions we use. Each applies to every finite collection of systems in the assertion under consideration, including a finite collection defining the coefficients of a relation.
+\smallskip
+
+\noindent\textbf{(O) Period orbit.}
+In rational Betti and algebraic de Rham bases let $P$ denote comparison from de Rham to Betti. The identity component of the Zariski closure of the dyadic Galois image descends in the Betti marking to a group $G$ over $\Q$. For every polynomial $f$ over $k$ in the matrix entries,
+\begin{equation}\label{eq:orbit}
+ f(P)=0\qquad\Longrightarrow\qquad f(gP)=0\quad(g\in G(\C)).
+\end{equation}
+This is the assertion of \cite[Theorem 7.3]{OAI-O}. Its proof in that preprint uses the arithmetic tensor and adelic comparison results \cite{OAI-T,OAI-H}.
+\smallskip
+
+\noindent\textbf{(R) Realizations.}
+We assume compatible geometric presentations in the scope of \textup{(O)} for the systems used, respecting direct sums, tensors, duals, Tate twists, the indicated motivic morphisms and subquotients, and the identifications with geometric cochains. In particular, this applies to the pure cohomology of smooth projective varieties, $1$-motives, the indicated Tate extensions, and the finite coordinate systems of paths on punctured lines, with their ordinary or tangential endpoints, word filtrations and groupoid operations. We require the usual purity of the graded pieces at common good places: at a place of residue size $q$ away from $2$ the geometric Frobenius eigenvalues in weight $w$ have absolute value $q^{w/2}$ at every complex embedding.
+
+For the cochain and path constructions see \cite[Lemma 3.1, Section 3 and Appendix A]{OAI-Z}, \cite[Sections 3--5]{DG} and \cite{Goel}. At ordinary endpoints one uses powers of the curve relative to the consecutive coincidence and endpoint faces. Tangential endpoints require regularization and transport of inertia. We include compatibility of these constructions in \textup{(R)}. In particular, a claim involving all pure periods requires these hypotheses on arbitrary finite lists of pure systems. There is no assumption that their joint monodromy group is known.
+\smallskip
+
+\noindent\textbf{(Z) and (M) Density.}
+On the mixed Tate categories used, we require the connected dyadic closure on each finite tensor generator with Tate to be the corresponding motivic group after extension of scalars, also after finite extension of the ground field. We distinguish the case over $\Z$, denoted \textup{(Z)}, from the general number field case \textup{(M)}, which includes presentations of the finite mixed Tate systems under consideration. See \cite[Theorem 12.4]{HM}, \cite[Section 4]{OAI-Z} and the all-degree density statement of \cite{Goel}. The latter paper uses \cite{KRS} for generation. We take the preprint inputs as hypotheses; we do not verify the comparison estimates here.
+
+\subsection{Weights and projections}
+In $\g=\Lie G$ use the filtration induced from endomorphisms: $W_{-j}\g$ consists of operators lowering weight by at least $j$. By weight width we mean the difference of the largest and smallest weights present.
+\begin{lemma}\label{lem:weight}
+A finite joint system admits a common weight grading inside its arithmetic group after extension of scalars. Projection to each subdiagram is surjective on every homogeneous Lie component.
+\end{lemma}
+
+\begin{proof}
+Pass to a finite extension making the image closure connected. Take the semisimple part of a common good geometric Frobenius, which belongs to the group by Jordan decomposition. In an eigenbasis write its eigenvalues as $\lambda_i$ of weights $w_i$. Every relation $\prod_i\lambda_i^{m_i}=1$ gives $\sum_i m_iw_i=0$ by purity. The character equations for the closure of the cyclic subgroup therefore put
+\[
+               t\longmapsto\diag(t^{w_i})
+\]
+in that closure. Different weights have disjoint spectra, so this cocharacter splits the filtration and acts by the prescribed scalars on the graded pieces. Projection to the closure on a subdiagram is surjective, hence surjective on Lie algebras in characteristic zero. The assertion follows by taking homogeneous parts.
+\end{proof}
+The argument is over $\overline{\Q}_2$. We may extend scalars to $\C$ by an abstract embedding, using rational descent in \textup{(O)}. Write $\g_{-j}$ for the weight $-j$ summand. On mixed Tate systems we call weight $-2j$ \emph{degree $j$}.
+
+\begin{lemma}[Relative orbit]\label{lem:orbit}
+Assume \textup{(O), (R)}. Let $K$ be the algebraic closure of a field generated by specified coefficient systems over $k$. If, for each finite list of coefficient systems, the kernel of the joint action on these systems varies the target entries with surjective differential, those entries are algebraically independent over $K$.
+\end{lemma}
+\begin{proof}
+First work over the generated field, and clear denominators. By \eqref{eq:orbit} a relation holds throughout the kernel orbit with the same evaluated coefficients. The orbit projects dominantly by the differential criterion. Thus all coefficients vanish. Independence is preserved by algebraic base extension.
+\end{proof}
+
+Here is the general form we shall use. Let a target mixed Tate tensor category be generated by a finite system containing the Tate line. Write its graded group as $\mathbb G_m\ltimes U$, with Lie algebra $\mathfrak u$ for $U$. By a period field of a quotient we mean the field generated by the entries of all its finite representations. It suffices to take one faithful representation and its dual.
+
+\begin{proposition}[Relative fiber]\label{prop:fiber}
+Let $K$ be as in Lemma~\ref{lem:orbit}, in particular algebraically closed in $\C$. Suppose that \textup{(O), (R)} hold and that the arithmetic projection onto the target group is surjective. Let $I$ be a graded ideal of $\mathfrak u$ and $H=\exp I$. Suppose that
+\begin{enumerate}
+\item for every finite coefficient list the joint Lie kernel projects onto a space containing $I$;
+\item $K$ contains the period field $Q_0$ of $\mathbb G_m\ltimes (U/H)$.
+\end{enumerate}
+If $P_0$ is the field of target periods, then $KP_0$ is purely transcendental over $K$ of degree $\dim I$, and $K\cap\acl(P_0)=\acl(Q_0)$. For rational expressions $f_1,\ldots,f_m$ over $k$ in target entries, defined at comparison, one has
+\begin{equation}\label{eq:generic-rank}
+  \trdeg_K K(f_1(P),\ldots,f_m(P))
+   =\operatorname{rank}_{k(\mathcal P)}
+           (X f_i)_{i,\ X\in\mathcal B},
+\end{equation}
+where $\mathcal P$ is the target period torsor, $\mathcal B$ is a basis of $I$, and the derivatives are along the $H$-action.
+\end{proposition}
+\begin{proof}
+The torsor has a point over $k$. In the resulting trivialization split the quotient of unipotent groups by exponentiating a graded linear section of Lie algebras. This gives a polynomial section $s$, not necessarily a homomorphism. Write
+\[
+          u=s(\bar u)h,\qquad \bar u\in U/H,\quad h\in H.
+\]
+The Tate coordinate and $\bar u$ generate $Q_0$. The remaining coordinates are those of $\log h$. The subgroup $H$ is normal, so its orbits on either side of comparison are the fibers of the quotient. By the first hypothesis and Lemma~\ref{lem:orbit}, the entries of $\log h$ in a basis of $I$ are algebraically independent over $K$. This proves pure transcendence. An element of $K$ algebraic over $Q_0(\log h)$ is algebraic over $Q_0$, by comparing coefficients of the independent variables.
+
+Finally \eqref{eq:orbit} and surjectivity imply that $P$ is generic over $k$ on $\mathcal P$. Thus a minor of the displayed matrix is nonzero generically if and only if it is nonzero at $P$. In the fiber coordinates the infinitesimal action spans the tangent space everywhere. The characteristic-zero differential criterion in the rational function field $K(\log h)$ gives \eqref{eq:generic-rank}.
+\end{proof}
+
+\subsection{Two coefficient fields}
+For a Lie algebra $L$ write $\gamma_1 L=L$ and $\gamma_{i+1}L=[L,\gamma_i L]$. For $d\ge1$ define $B_d,C_d$ as the algebraic closures of the fields generated over $k$ by the period matrices of systems satisfying, respectively,
+\begin{equation}\label{eq:laws}
+ \begin{array}{ll}
+ B_d:&\gamma_{d+1}\langle\g_{-2}\rangle_{\Lie}=0,\\
+ C_d:&\gamma_{d+1}(W_{-4}\g)=0.
+ \end{array}
+\end{equation}
+Each law is tested on the entire individual representation. The first can equivalently be tested in the associated graded of the induced filtration on $\g$, so that neither depends on a splitting. In a joint system, the displayed brackets act trivially on every corresponding coefficient block. The same holds for the ideal they generate.
+
+Thus $B_d$ contains all periods of weight width less than $2(d+1)$ and those of systems with $\g_{-2}=0$. The latter include all ordinary multiple zeta values, since the unramified mixed Tate Lie algebra over $\Z$ has no degree-one part. The field $C_d$ contains all periods of width less than $4(d+1)$. Both fields contain all pure periods, $1$-periods and single Tate extension periods. In particular, $\Ks\subset B_1$. For positive integers $a,b$,
+\[
+  \Gamma(a/b)^b=(a-1)!\prod_{j=1}^{b-1}\mathrm B(a/b,ja/b).
+\]
+Each beta integral is a relative period of a curve, by passing to a cover on which the rational powers are single-valued. This proves the assertion about gamma values in the introduction. The same argument applies to Euler integrals for ${}_2F_1(a,b;c;z)$ with rational parameters, $c>b>0$ and algebraic $z$ off the cut.
+
+\subsection{Kummer classes}
+Let $V=k^\times\otimes_{\Z}\Q$ and denote by $[a]$ the class of $a$, using additive notation. For a finite-dimensional rational subspace $W$ we use $W^\vee$ for its linear dual.
+
+\begin{lemma}\label{lem:kummer}
+If $W$ is spanned by finitely many classes $[a_i]$, the joint degree-one action on their Kummer objects consists of all evaluations $x\mapsto(x([a_i]))_i$ for $x\in W^\vee$, after scalar extension. This holds after any finite extension of the ground field.
+\end{lemma}
+\begin{proof}
+Take a multiplicative basis modulo torsion for the subgroup generated by the $a_i$. Work in a number field $F$ in which these are $S$-units for some finite $S$. If the additive image on the kernel of the dyadic cyclotomic character has proper Zariski closure, a nonzero dyadic combination of the basis cocycles factors through the cyclotomic image. The latter is abelian. Comparing the cocycle identity in both orders with an element of nontrivial character shows that this cocycle is a coboundary. This contradicts Kummer injectivity on $S$-units tensored with $\Q_2$. Indeed, after clearing denominators and reducing modulo $2^e$, a $2^e$-th root in $F$ of an $S$-unit is itself an $S$-unit by valuations. Passage to the completion of the finitely generated unit group proves the asserted injectivity. The multiplicative relations give the reverse inclusion. Apply Lemma~\ref{lem:weight}; cf.\ \cite[Lemma 3.1]{OAI-S}.
+\end{proof}
+
+\section{Classical polylogarithms and regulators}\label{sec:regulator}
+
+We prove Theorems~\ref{thm:B} and~\ref{thm:A} under \textup{(O), (R), (M)}.
+We first determine the translations available at each order. The regulator
+detects directions in the abelian quotient of the motivic Lie algebra.
+Bracketing these directions with logarithmic ones produces translations
+which fix the coefficient field.
+
+\subsection{The rank spaces}
+Take $z_1,\ldots,z_s\in k\setminus\{0,1\}$ and a number field $F$
+containing them. We include all orders through $N\ge2$ in the auxiliary
+system, even if the list of values under consideration has gaps.
+Write $[a]$ for the class of $a$ in $F^\times\otimes_{\Z}\Q$ and put
+\[
+ u_i=[z_i],\qquad v_i=[1-z_i],\qquad
+ W=\spn_{\Q}\{u_i,v_i:1\le i\le s\}.
+\]
+We use $W^\vee_{\C}=\operatorname{Hom}_{\Q}(W,\C)$.
+For $A,B\subseteq\C^s$ vector subspaces, denote by $A\circ B$ the span
+of the vectors $(a_i b_i)_i$ for $a\in A$, $b\in B$. Start with
+\begin{equation}\label{eq:classical-start}
+\begin{aligned}
+ X&=\{(x(u_i))_i:x\in W^\vee_{\C}\},\\
+ J_2&=\spn_{\C}\{(x(u_i)y(v_i)-y(u_i)x(v_i))_i:
+                  x,y\in W^\vee_{\C}\}.
+\end{aligned}
+\end{equation}
+
+The space $J_j$ will describe translations of the order-$j$ values fixing $\Ks$. We also need a larger space $H_j$ which includes the directions detected by single extensions. Although these extra directions need not fix $\Ks$, their brackets with logarithmic directions do. This is why the computation at order $j+1$ involves regulators at order $j$.
+
+For each embedding $\rho:F\hookrightarrow\C$ let $P_i^\rho$ be the
+upper triangular matrix of size $N+1$, indexed from $0$, given by
+\begin{equation}\label{eq:classical-matrix}
+ \begin{aligned}
+ (P_i^\rho)_{00}&=1,\qquad
+ (P_i^\rho)_{0j}=\Li_j(\rho z_i) &&(1\le j\le N),\\
+ (P_i^\rho)_{lj}&=T^l\frac{\log^{j-l}(\rho z_i)}{(j-l)!}
+        &&(1\le l\le j\le N).
+ \end{aligned}
+\end{equation}
+Use a common path for all entries of a block. Put
+$D=\diag((-1)^j)_{0\le j\le N}$ and
+\[
+ U_i^\rho=(\overline{P_i^\rho})^{-1}P_i^\rho D,\qquad
+ r_j^\rho=\big((\log U_i^\rho)_{0j}\big)_{i=1}^s .
+\]
+These are unipotent matrix logarithms, hence finite sums. A change of
+path multiplies $P_i^\rho$ on the left by a rational Betti monodromy
+matrix, which cancels in $U_i^\rho$. The recursion is
+\begin{equation}\label{eq:classical-recursion}
+ H_j=J_j+\spn_{\C}\{r_j^\rho:\rho:F\hookrightarrow\C\},
+ \qquad J_{j+1}=X\circ H_j\quad (2\le j<N).
+\end{equation}
+One may also define $H_N$ by the first equality. Only the regulator
+rows through order $N-1$ enter the computation of $J_N$.
+
+We give a slightly stronger formulation of the rank assertion.
+For $b\ge1$ let $E_b$ be the algebraic closure of the field generated
+over $k$ by the period entries of compatible systems. Include each
+system for which at least one of the following conditions holds.
+\begin{enumerate}
+\item their largest and smallest weights differ by less than $2(b+1)$,
+\item their arithmetic Lie algebra has $\g_{-2}=0$,
+\item the negative part $W_{-1}\g$ of that Lie algebra is abelian.
+\end{enumerate}
+In particular $\Ks\subseteq E_b$. Pure objects and $1$-motives satisfy
+the first condition. The unramified mixed Tate category over $\Z$ has
+no degree-one direction, since $\Z^\times\otimes\Q=0$, so the ordinary
+multiple zeta values occur in the second class \cite[\S\S2,5]{DG}.
+Single Tate extensions satisfy the third condition. The first condition
+also puts all algebraic multiple polylogarithms of weight at most $b$
+in $E_b$, by the weight filtration of the truncated path object.
+
+\begin{proposition}\label{prop:classical-rank}
+Let $\Ks\subseteq K\subseteq E_b$, and for $b<n\le N$ let
+$A_n\subseteq\{1,\ldots,s\}$. The field generated over $K$ by
+$\Li_n(z_i)$ for $i\in A_n$ is purely transcendental of degree
+\[
+             \sum_{n=b+1}^N\dim_{\C}\operatorname{pr}_{A_n}J_n .
+\]
+At each order one may take as generators any coordinates giving a basis
+of the dual of the projected space. All other values are affine linear
+over $K$ in the chosen values of the same order.
+\end{proposition}
+
+\subsection{The motivic Lie image}
+We use the classical polylogarithm objects through order $N$, together
+with the Tate line. In the canonical rational graded fiber functor
+$\omega$ of mixed Tate motives, identify $\omega\otimes_{\Q}F$ with the
+de Rham functor by the Hodge splitting \cite[Proposition~2.10]{DG}.
+The comparison from this graded functor to the Betti functor at $\rho$
+is \eqref{eq:classical-matrix} in the graded word bases. Indeed, in the
+polylogarithm variation the $j$th column belongs to
+$W_{2j}\cap F^j$ with the indicated Tate normalization.
+The construction and the symmetric power quotient are given in
+\cite[(1.2), Theorems~1.3, 3.3 and 3.9]{DF}. In particular the block
+with indices $1,\ldots,N$ is a Tate twist of the $(N-1)$st symmetric
+power of the logarithm system of $z_i$.
+
+Let $\hh$ denote the Lie algebra of the unipotent motivic image on
+these objects, extended to $\C$. We write $\hh_j$ for Tate degree $j$,
+that is, weight $-2j$. Write $e_{lm}$ for a matrix unit and set
+$S=\sum_{l=1}^{N-1}e_{l,l+1}$. The logarithm quotient and
+$\Li_1(z_i)=-\log(1-z_i)$ give
+\begin{equation}\label{eq:classical-first}
+ \hh_1=\left\{\big(-x(v_i)e_{01}+x(u_i)S\big)_i:
+                              x\in W^\vee_{\C}\right\}.
+\end{equation}
+Here the simultaneous image is full on the indicated Kummer classes
+by Lemma~\ref{lem:kummer}. For $j\ge2$ the symmetric power block has no
+operator of degree $j$. Thus $\hh_j$ identifies with a subspace of
+$\C^s$ by writing its elements as $(c_i e_{0j})_i$. These identifications
+are defined over $\Q$ before extension of scalars.
+
+\begin{lemma}\label{lem:classical-derived}
+For $2\le j\le N$ we have
+\[
+             \hh_j=H_j,\qquad [\hh,\hh]_j=J_j.
+\]
+In particular the spaces in \eqref{eq:classical-recursion} are defined
+over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Taking commutators of pairs of elements in
+\eqref{eq:classical-first} gives $[\hh,\hh]_2=J_2$.
+Two matrices supported in the top row with zero first column have
+zero product. Since $[e_{0j},S]=e_{0,j+1}$ for $2\le j<N$, we obtain
+\[
+           [\hh,\hh]_{j+1}=X\circ\hh_j\qquad (2\le j<N).
+\]
+It remains to identify the span of the regulator rows modulo the
+derived algebra.
+
+Both $\omega$ and the Betti functor at $\rho$ are rational fiber
+functors. Hence entrywise conjugation of the tensor comparison in
+these markings gives another tensor comparison between the same two
+functors, even at a nonreal embedding. The element $D$ is the sign
+in the grading torus. It cancels the action of
+$\overline P^{-1}P$ on the Tate pieces, where $P$ denotes the simultaneous
+comparison at $\rho$. Consequently $(U_i^\rho)_i$ is in the unipotent
+motivic image and $r_j^\rho$ belongs to $\hh_j$.
+
+A rational functional on the degree-$j$ abelianization of $\hh$
+gives an extension of $\Q(-j)$ by $\Q(0)$. Indeed, integrate the
+functional on the vector group obtained by abelianization and use it
+as the upper entry of a two-dimensional representation with the
+prescribed Tate diagonal. This construction is linear on extension
+classes and injective, since a split extension has trivial unipotent
+action. After twisting, the resulting classes lie in
+$\Ext^1_{\MT(F)}(\Q(0),\Q(j))$.
+
+In the two-dimensional comparison
+$\left(\begin{smallmatrix}1&p_\rho\\0&T^j\end{smallmatrix}\right)$
+the corresponding entry of $\log(\overline P^{-1}PD)$ is
+\[
+                         (-1)^j p_\rho-\overline{p_\rho}.
+\]
+The kernel of this real linear map on $\C$ is $T^j\R$. By functoriality
+the displayed number is exactly the value of the functional on
+$r_j^\rho$ modulo the derived algebra. For $j\ge2$ the regulator
+comparison and Borel's theorem give an injection
+\[
+ \Ext^1_{\MT(F)}(\Q(0),\Q(j))\otimes_{\Q}\R
+       \ \longrightarrow\ \bigoplus_{\rho:F\hookrightarrow\C}
+                                  \C/T^j\R
+\]
+given by the extension periods at all embeddings
+\cite[\S1.6, (1.6.10) and Proposition~2.14]{DG}.
+Thus the rows separate the full real dual of the abelianization.
+Their images there are real for odd $j$ and purely imaginary for even
+$j$. After the common scalar normalization in each degree, real
+spanning gives complex spanning. This proves the assertion by induction
+using \eqref{eq:classical-recursion}.
+\end{proof}
+
+\subsection{Translation and elimination}
+
+\begin{proof}[Proof of Proposition~\ref{prop:classical-rank}]
+Let $U$ be the unipotent motivic image in the graded marking and
+$U'=[U,U]$. The preceding lemma gives
+\[
+ U'=\left\{\left(1+\sum_{j=2}^N(c_j)_i e_{0j}\right)_i:
+                                     c_j\in J_j\right\}.
+\]
+Thus $U'$ is a vector group. We first work over $\Ks$ and then enlarge the coefficient field. Each derived direction is a sum of brackets with a degree-one operand, by \eqref{eq:classical-first} and Lemma~\ref{lem:classical-derived}. Lift the operands by \textup{(M)} and Lemma~\ref{lem:weight}. The brackets fix the pure and $1$-motive systems by width, the unramified systems because the degree-one operand acts trivially, and single extensions by commutativity.
+
+The second condition of Proposition~\ref{prop:fiber} is equally concrete. The homogeneous linear coordinates on $U/U'$ occur in the two-dimensional extension representations used in Lemma~\ref{lem:classical-derived}, now also in degree one. The entries of their period matrices and $T^{\pm1}$ recover these coordinates over $k$; in particular the quotient period field is contained in $\Ks$.
+
+Use the factorization of Proposition~\ref{prop:fiber} in the form
+\[
+ P=P^0 s(\bar u)h\,\diag(T^j)_{0\le j\le N},\qquad
+     \bar u\in U/U',\quad h\in U',
+\]
+in each block. Here $P^0$ is an algebraic tensor identification from the graded functor to Betti, normalized to be the identity on the marked Tate pieces. The product $P^0s(\bar u)$ is upper triangular with diagonal one. Multiplication on the left by any such matrix fixes $e_{0j}$. Putting the derived factor on the right therefore eliminates all terms from lower orders:
+\begin{equation}\label{eq:classical-affine}
+       (\Li_j(z_i))_i=a_j+T^j c_j,\qquad
+             a_j\in\Ks^s,\quad c_j\in J_j\qquad(2\le j\le N).
+\end{equation}
+By Proposition~\ref{prop:fiber} the $c_j$ vary independently in the indicated spaces over $\Ks$. The spaces have rational bases by Lemma~\ref{lem:classical-derived}. Projection to the chosen positions and linear elimination prove the claim over $\Ks$.
+
+To extend independence to $E_b$ for $j>b$, retain just the translations of degrees $>b$. The same brackets now also kill systems of width less than $2(b+1)$, by their total weight. They kill the other two classes defining $E_b$ by the degree-one operand and commutativity, respectively. These translations form the intrinsic normal subgroup $U'\cap W_{-2(b+1)}U$, where $W_{-r}U$ consists of elements whose difference from the identity lowers weights by at least $r$. Hence transport through comparison preserves the subgroup, regardless of the chosen weight splitting. Lemma~\ref{lem:orbit} proves the required independence. The affine expressions already hold over $\Ks$, so both conclusions hold over every intermediate field $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Take $b=1$ and $K=\Ks$. The first-order values are logarithms.
+At $0$ the power series gives zero, and at $1$ the convergent
+orders give zeta values. These constants may be removed before
+forming the rank spaces. For each remaining order subtract the
+affine expressions of Proposition~\ref{prop:classical-rank} from the
+corresponding variables. Modulo these equations the polynomial
+ring is freely generated by the selected positions, whose evaluation
+is injective by the proposition. This proves the ideal assertion and
+\eqref{eq:fullrank}, including when some orders are absent.
+\end{proof}
+
+\subsection{The first nonzero direction}
+For a single endpoint we need to know how early a higher row occurs.
+The following calculation uses the same comparison as the recursion.
+
+\begin{lemma}\label{lem:classical-low}
+For $z\in k\setminus\{0,1\}$ the classical system through order three
+has a nonzero Lie component of Tate degree two or three. If $\Q(z)$
+has a nonreal embedding, its degree-two component is nonzero.
+\end{lemma}
+
+\begin{proof}
+At any embedding abbreviate the image of $z$ again by $z$ and put
+$L_j=\Li_j(z)$, $\lambda=\log z$, $x=\log|z|$.
+In \eqref{eq:classical-matrix} take $N=3$, set $U=\bar P^{-1}PD$
+and write $B=\log U$. On the first superdiagonal $P=\bar P\exp(B)D$
+gives
+\[
+ B_{01}=-2\Re L_1,\qquad B_{12}=B_{23}=-2x .
+\]
+If the degree-two component is zero, the second superdiagonal of
+$B$ vanishes. The $(0,2)$ entry of the comparison then gives
+\[
+ L_2=\bar L_2-2x\bar L_1+2x\Re L_1,\qquad
+ \mathcal D_2(z):=\Im(L_2-xL_1)=0 .
+\]
+If degree three is also absent, $B$ is supported on the first
+superdiagonal. The $(0,3)$ entry gives
+\[
+ L_3=-\bar L_3+2x\bar L_2-2x^2\bar L_1+\tfrac43x^2\Re L_1,
+ \qquad \mathcal D_3(z):=\Re(L_3-xL_2+x^2L_1/3)=0 .
+\]
+We may use any coherent path for these tests since the monodromy
+cancels in $U$.
+
+For nonreal $z=e^{x+i\theta}$ continue the power series along its ray.
+Differentiation gives
+\[
+ \frac{d}{dx}\mathcal D_2(e^{x+i\theta})
+        =-x\,\frac{\sin\theta}{2(\cosh x-\cos\theta)} .
+\]
+The series gives limit zero at $-\infty$. The derivative is odd and
+integrable on the real line, so the limit at $+\infty$ is also zero.
+Its strict sign on each side of zero shows that $\mathcal D_2$ never vanishes
+at a finite $x$ on this ray.
+
+For $z$ real and $0<|z|<1$, all three series $L_j$ have the sign of
+$z$, by positivity or the alternating series test. The coefficients
+$1,-x,x^2/3$ in $\mathcal D_3$ are positive. For $|z|>1$ we use the inversion
+identity $\mathcal D_3(z)=\mathcal D_3(1/z)$. To verify it, write $z=\pm e^x$ and
+differentiate on either side of $x=0$. This gives
+\[
+ \frac{d}{dx}\mathcal D_3(\pm e^x)
+       =\tfrac13\bigl(-x\Re L_1+x^2 z/(1-z)\bigr).
+\]
+The right side is odd under $x\mapsto-x$ because
+$\Re\Li_1(1/z)=\Re\Li_1(z)+x$ and
+$1/(z-1)=-1-z/(1-z)$. Continuity at zero follows from the boundary
+values of $L_2,L_3$ and $x^2\log|x|\to0$, taking a boundary branch
+past $1$. Integration yields the inversion identity. At $z=-1$
+the alternating series gives $\mathcal D_3(-1)\ne0$ directly.
+
+The same rational graded representation is used at every embedding
+of the field of definition. Any embedding of $\Q(z)$ extends to that
+field. Thus a nonreal conjugate suffices to detect degree two even
+if the specified value of $z$ is real.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+For a single point, a space $J_j$ is either zero or the full line.
+By \eqref{eq:classical-affine} the former case puts $\Li_j(z)$ in
+$\Ks$. By Theorem~\ref{thm:B} all the orders in the latter case are
+jointly independent over $\Ks$, since every relation uses finitely
+many orders.
+
+If $z$ is torsion, then $u=[z]=0$, so $X=J_2=0$ and every $J_j$
+vanishes. Otherwise $X=\C$, and once $H_j\ne0$ the recursion gives
+$J_{j+1}=\C$ and the same holds at every subsequent order.
+Now $J_2\ne0$ precisely when $[z]\wedge[1-z]\ne0$, equivalently when
+$z$ and $1-z$ are multiplicatively independent. A relation modulo
+torsion can always be raised to a power to give an ordinary relation.
+
+Suppose finally that $z$ is nontorsion and $J_2=0$. A nonreal
+embedding of $\Q(z)$ implies $H_2\ne0$ by
+Lemma~\ref{lem:classical-low}, and hence $J_3=\C$. If $\Q(z)$ is
+totally real, take $F=\Q(z)$. The degree-two extension group has
+rank $r_2(F)=0$ by the mixed Tate extension computation
+\cite[\S1.6]{DG}. Thus $\hh_2/[\hh,\hh]_2=0$ by the injection into
+extension classes on its dual. It follows that $H_2=J_2=0$ and
+$J_3=0$. Lemma~\ref{lem:classical-low} now forces $H_3\ne0$, giving
+$J_4=\C$. This proves all four cases.
+\end{proof}
+
+\subsection{Separating several points}
+The same argument gives uniform bounds even when several exterior
+symbols vanish.
+
+\begin{corollary}\label{cor:classical-separate}
+Suppose that $u_1,\ldots,u_s$ are nonzero and pairwise
+nonproportional. Put $n_0=\max(4,s+2)$. The numbers
+$\Li_n(z_i)$ for $1\le i\le s$ and $n\ge n_0$ are jointly
+algebraically independent over $E_{n_0-1}$. If every $\Q(z_i)$ has
+a nonreal embedding one may take $n_0=\max(3,s+1)$.
+\end{corollary}
+
+\begin{proof}
+For each $i$ some vector $c\in H_j$, $j=2$ or $3$, has $c_i\ne0$
+by Lemma~\ref{lem:classical-low} applied to that projection.
+In the second case one may use $j=2$ throughout.
+For $n\ge n_0$ the recursion puts in $J_n$ every vector
+\[
+             \left(c_l\prod_{m=1}^{n-j} x_m(u_l)\right)_{l=1}^s,
+                     \qquad x_m\in W^\vee_{\C}.
+\]
+Here $n-j\ge1$ and $n-j\ge s-1$. For each $l\ne i$ choose one
+factor vanishing on $u_l$ and nonzero on $u_i$. Choose any remaining
+factors nonzero on $u_i$. The result spans the $i$th coordinate line,
+so $J_n=\C^s$. Apply Proposition~\ref{prop:classical-rank} to each
+finite truncation.
+\end{proof}
+
+\begin{corollary}\label{cor:classical-primes}
+The following values are jointly algebraically independent over $E_3$.
+\[
+ \Li_n(1/2),\qquad \Li_n(1/p),\qquad
+ \Li_n\bigl((p-1)/p\bigr),\qquad \Li_n\bigl(-1/(p-1)\bigr),
+ \qquad n\ge4,\quad p\ \text{an odd prime}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take finitely many primes. The symbols of $a=1/p$ are
+$-[p]\wedge[p-1]$. In any nontrivial relation the largest prime
+with nonzero coefficient occurs only in its own row, which is
+nonzero since $p-1>1$. Thus these symbols are independent.
+For the three points $a,1-a,a/(a-1)$ the symbols agree up to sign,
+and the argument classes are $u,v,u-v$ for $u=[a]$, $v=[1-a]$.
+The half argument has zero symbol. Hence $J_2$ contains a vector
+supported on each chosen triple, nonzero in all three positions.
+
+Multiply such a vector componentwise by $n-2$ elements of $X$.
+For $n\ge4$ two factors suffice to kill the two other
+positions while remaining nonzero at the desired one, since the
+three classes are pairwise nonproportional. Further factors can be
+chosen nonzero there. Thus $J_n$ contains all the prime positions.
+Its projection to the half position is nonzero by the proof of
+Theorem~\ref{thm:A}. Subtracting the prime positions isolates this
+last direction as well. Proposition~\ref{prop:classical-rank} with
+$b=3$ concludes the proof.
+\end{proof}
+
+\section{The rank in a fixed weight}\label{sec:symbol}
+
+We first determine the relations over $B_{n-1}$ among iterated
+integrals of weight $n$. The calculation involves only the multiplicative
+classes of differences of marked points. We use (O) and (R) throughout
+this section and the next two.
+
+\subsection{A matrix of rational numbers}
+On a punctured affine line write
+\[
+ I(a_0;a_1,\ldots,a_n;a_{n+1})
+   =\int_{a_0}^{a_{n+1}}
+        \frac{dt}{t-a_1}\cdots\frac{dt}{t-a_n}.
+\]
+The first letter corresponds to the earliest integration variable.
+The weight of this integral is its length $n$; the top cohomological
+weight of the corresponding coordinate representation is $2n$.
+The marked points are algebraic. We specify a path and allow nonzero
+algebraic tangent vectors at the endpoints, with shuffle regularization.
+Write $I(w)$ for this integral, including the endpoints in the data of
+$w$. Auxiliary tangents at internal marked points are fixed once for all
+subsequences of a word. One can take unit tangents.
+
+Recall that $V=k^\times\otimes_{\Z}\Q$, written additively.
+The one-letter integral from $u$ to $v$ past $b$ has logarithmic class
+\begin{equation}\label{eq:gap}
+ \kappa(u;b;v)=[v-b]-[u-b]\in V.
+\end{equation}
+At a coincidence with $b$, replace the vanishing difference by the
+leading coefficient of the corresponding tangent in the coordinate
+$t-b$. Changing its sign has no effect in $V$. Equation~\eqref{eq:gap}
+follows by evaluating the primitive $\log(t-b)$ at the two ends,
+taking constant terms at tangential endpoints.
+
+For a finite list of words let $W\subset V$ be the span of the classes
+\eqref{eq:gap} for consecutive triples in all subsequences, retaining
+the endpoints. On formal words with these endpoints put
+\begin{equation}\label{eq:deletion}
+ D_x(a_1\cdots a_j)=
+ \sum_{i=1}^{j}x\bigl(\kappa(a_{i-1};a_i;a_{i+1})\bigr)
+     a_1\cdots\widehat{a_i}\cdots a_j,
+ \qquad x\in W^\vee .
+\end{equation}
+Here $a_0,a_{j+1}$ are the fixed endpoints, and the neighbors of
+each letter are taken in the current word. Write $\mathbf 1$ for the
+empty word and set $D_x\mathbf 1=0$.
+
+Let $L_n(E)$ denote the component of bracket length $n$ in the free
+Lie algebra on a vector space $E$. To a word of length $n$ associate
+the row
+\begin{equation}\label{eq:symbol-row}
+ \sigma_w\colon L_n(W^\vee)\longrightarrow\Q,\qquad
+ Z\longmapsto [\mathbf 1]\, Z(D)w .
+\end{equation}
+Here $Z(D)$ substitutes $D_x$ for each generator $x$, and
+$[\mathbf 1]$ extracts the empty-word coefficient. A spanning list of
+brackets gives the columns of the matrix. Enlarging $W$ does not affect
+its row rank, since restriction of linear forms to the original space is
+surjective.
+
+\begin{theorem}\label{thm:symbol}
+Let $p_i=I(w_i)$, $1\le i\le m$, with all $w_i$ of length
+$n\ge2$. Then
+\begin{equation}\label{eq:symbol-rank}
+ \trdeg_{B_{n-1}} B_{n-1}(p_1,\ldots,p_m)
+   =\dim_{\Q}\langle\sigma_{w_1},\ldots,\sigma_{w_m}\rangle .
+\end{equation}
+Choose a row basis indexed by $J$ and write
+$\sigma_{w_i}=\sum_{j\in J}q_{ij}\sigma_{w_j}$, with
+$q_{ij}\in\Q$. For each $i\notin J$ put
+\[
+ b_i=p_i-\sum_{j\in J}q_{ij}p_j .
+\]
+Then $b_i\in B_{n-1}$. The kernel of evaluation at $(p_1,\ldots,p_m)$
+on $B_{n-1}[X_1,\ldots,X_m]$ is
+\[
+ \left( X_i-\sum_{j\in J}q_{ij}X_j-b_i \ \middle|\ i\notin J\right).
+\]
+\end{theorem}
+
+\subsection{The action on adjacent weights}
+For each path use the coordinate representation truncated at length
+$n$. Its bottom piece is the line of constant functions. Its piece
+of weight $2j$ is a sum of copies of $\Q(-j)$ indexed by
+words of length $j$ in the punctures. These identifications follow
+from the length filtration on the path algebra and the residue basis
+in degree one \cite{DG}. The chosen Betti path gives an evaluation row
+which takes the value one on the constant function.
+
+We recall the part of the subsequence formula for the groupoid action
+that is needed here \cite[Theorem~3.3]{Gon}. In graded coordinates the
+term associated with
+\[
+ 0=i_0<i_1<\cdots<i_r<i_{r+1}=j+1
+\]
+has retained word $a_{i_1}\cdots a_{i_r}$. Its coefficient is the
+product, over $0\le h\le r$, of the transforming path coefficients
+for the gaps
+\[
+ (a_{i_h};a_{i_h+1},\ldots,a_{i_{h+1}-1};a_{i_{h+1}}).
+\]
+An empty gap contributes one. This is the composition formula for
+paths applied at the retained marked points. The same formula with
+tangential endpoints uses the regularized gap coefficients.
+Compatibility in (R) identifies these actions on the arithmetic
+realization. In particular we may compute the map between adjacent
+graded pieces in the Tate word bases.
+
+At the identity a nonempty gap has zero unipotent coefficient.
+Differentiation therefore leaves only one nonempty gap. In degree
+$-2$ that gap has length one and its coefficient is the Kummer
+functional on \eqref{eq:gap}. Thus the action from weight $2j$
+to weight $2j-2$ is \eqref{eq:deletion}, up to the common choice
+of sign for the dual action. The map on these adjacent pieces is
+independent of the splitting. In a product of $n$ such operators
+on the truncation of length $n$, only the adjacent maps can
+contribute. Hence a bracket of length $n$ has only the block from
+weight $2n$ to weight zero, and its entry on the top word $w$
+is $\sigma_w(Z)$, up to a sign common to the whole weight.
+
+\begin{proof}[Proof of Theorem~\ref{thm:symbol}]
+Adjoin to the path systems the Kummer systems of all the gaps and
+any finite list of coefficient systems for $B_{n-1}$.
+Lemmas~\ref{lem:weight} and~\ref{lem:kummer} give homogeneous
+weight $-2$ lifts of all elements of $W^\vee$ after extension of
+scalars. In particular every column of \eqref{eq:symbol-row} is
+realized by a bracket in the joint Lie algebra. Conversely every
+such bracket acts on the indicated words through this matrix,
+since its generators restrict to functionals on $W$.
+
+The brackets of length $n$ kill every coefficient system by the
+defining law of $B_{n-1}$. On the chosen entries of comparison,
+their tangent vectors are the symbol columns multiplied by
+$T^n$, up to the common sign. Indeed the top graded comparison
+is $T^n$ in the marked Tate bases and each path row evaluates the
+bottom at one. Restricting to $J$ gives full tangent rank.
+Lemma~\ref{lem:orbit} proves independence of the $p_j$, $j\in J$.
+
+For the reverse implication let $\sum_i c_i\sigma_{w_i}=0$ with
+$c_i\in\Q$, not all zero. Take one copy of the truncated
+coordinate system for each term and form their direct sum. Pull back
+its top graded quotient along the map from $\Q(-n)$ taking
+the marked generator to $\sum_i c_i e_{w_i}$, where $e_{w_i}$
+is the top word in the $i$-th copy. This retains all lower weights.
+Push out the bottom by summation
+$\bigoplus_i\Q(0)\to\Q(0)$, or equivalently divide
+by the kernel of summation. Both operations are compatible by (R).
+
+The tuple of de Rham word lifts multiplied by $c_i$ lies in the
+pullback. The sum of the path evaluation rows restricts to summation
+on the bottom, so it descends to the quotient. Their pairing is
+exactly $\sum_i c_i p_i$. On the resulting system a bracket of
+length $n$ in weight $-2$ can act only from the top line to the
+bottom line, where its scalar is zero by the row relation. All
+weight $-2$ operators of this system lift homogeneously by
+Lemma~\ref{lem:weight}. The system thus satisfies the law of
+$B_{n-1}$, proving $\sum_i c_i p_i\in B_{n-1}$.
+
+Apply this construction to each nonbasis row. Eliminating its
+variable leaves the polynomial ring in the variables indexed by
+$J$, on which evaluation is injective by the first part.
+This proves the ideal assertion and \eqref{eq:symbol-rank}.
+\end{proof}
+
+In particular, if another list of length $n$ is adjoined to the
+base first, the additional transcendence degree is the rank of the
+new rows modulo the span of the rows already adjoined. This follows
+by subtracting the two ranks in \eqref{eq:symbol-rank}. The
+construction of the constants $b_i$ gives their membership in
+$B_{n-1}$ without requiring an expression in lower iterated integrals.
+
+\section{Exterior symbols of classical polylogarithms}\label{sec:classical}
+
+Over $\Ks$ the half argument contributes a new independent value at each order from four onwards. Over $B_1$ it contributes none, as we shall see. The change of field allows us to replace the regulators in Section~\ref{sec:regulator} by rational tensors.
+
+\subsection{Two letters}
+On $Y=\mathbb P^1\setminus\{0,1,\infty\}$ let $o$ be the unit
+tangent at zero. For $a\in k\setminus\{0,1\}$ write $H_w(a)$
+for the integral from $o$ to $a$ of the word $w$ in
+\[
+  \omega_0=\frac{dt}{t},\qquad \omega_1=\frac{dt}{1-t}.
+\]
+Choose one path at each point. With the earliest letter first we have
+\[
+ H_0(a)=\log a,\qquad H_1(a)=-\log(1-a),\qquad
+ H_{10^{n-1}}(a)=\Li_n(a).
+\]
+Put $u_a=[a]$, $v_a=[1-a]$ and $s_a=u_a\wedge v_a$.
+Include $u_a,v_a$ in $W$ for all points under consideration.
+
+At every step of \eqref{eq:deletion} only the last letter can
+contribute. Indeed all earlier gaps have differences and unit
+tangents in $\{1,-1\}$ after regularization. The last letter
+contributes $x(u_a)$ for $0$ and $-x(v_a)$ for $1$.
+The minus sign comes from $\omega_1=-dt/(t-1)$. Define
+\begin{equation}\label{eq:binary-map}
+ f_a\colon W^\vee\longrightarrow
+ \Q X_0\oplus\Q X_1,\qquad
+ f_a(x)=x(u_a)X_0-x(v_a)X_1 .
+\end{equation}
+Thus the row of a binary word $w$ on a bracket $Z$ is the
+coefficient of $w$ in $L_n(f_a)Z$, up to a common sign. Indeed
+successive deletions read the word from its end, and reversing a
+homogeneous Lie element of length $n$ multiplies it by
+$(-1)^{n-1}$. The latter identity follows by induction on brackets.
+
+There is also a geometric description of \eqref{eq:binary-map}.
+The loop object at the common tangent $o$ is unramified over
+$\Z$ and has no weight $-2$ Lie action \cite{DG}.
+Consequently the weight $-2$ operators act by translations on the
+path torsors with source $o$. The choice of the source matters
+here, since a loop object based at a general algebraic point need
+not have this property.
+
+\begin{corollary}\label{cor:classical-rank}
+For $n\ge2$ the rank in Theorem~\ref{thm:symbol} for the values
+$\Li_n(a_i)$ is the rational rank of the tensors
+\begin{equation}\label{eq:classical-tensor}
+ s_{a_i}\otimes u_{a_i}^{\odot(n-2)}
+ \quad\text{in}\quad
+ \bigwedge\nolimits^2 V\otimes\operatorname{Sym}^{n-2}V.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Evaluate the row of $10^{n-1}$ on a left-nested bracket
+$[\cdots[[x_1,x_2],x_3],\ldots,x_n]$. By
+\eqref{eq:binary-map} its value, up to sign, is
+\[
+ \langle x_1\wedge x_2,s_a\rangle
+       \prod_{j=3}^{n}x_j(u_a).
+\]
+The first bracket gives the determinant. At each further step only
+appending a zero can contribute, since a Lie bracket of length at
+least two has zero pure-zero coefficient. Left-nested brackets span
+by Jacobi, and the displayed multilinear tests separate the tensors
+in \eqref{eq:classical-tensor}. Hence the two sets of rows have
+the same relations.
+\end{proof}
+
+The same expression can be read from the symmetric Kummer quotient
+of the classical polylogarithm motive \cite[Theorem~1.3]{DF}.
+
+\subsection{All orders above a cutoff}
+\begin{corollary}\label{cor:classical-tails}
+Let $S\subset k\setminus\{0,1\}$ and $n_0\ge2$. The family
+\[
+ \bigl(\Li_n(a)\bigr)_{a\in S,\ n\ge n_0}
+\]
+is algebraically independent over $B_{n_0-1}$ if and only if the
+tensors \eqref{eq:classical-tensor} at order $n_0$ are linearly
+independent.
+\end{corollary}
+
+\begin{proof}
+Necessity follows at order $n_0$. For sufficiency work with a
+finite set of points. All $u_a$ are nonzero, so there is a linear
+form $x$ nonzero on each of them. Contracting the extra symmetric
+factors at order $n\ge n_0$ against $x$ sends each tensor to its
+order $n_0$ tensor times $x(u_a)^{n-n_0}$, using the normalized
+symmetric pairing. Thus the rows are independent at every order.
+Since $B_j\subseteq B_{j+1}$ and every integral of length $j$
+belongs to $B_j$ by weight width, at each new order we have
+independence over the field containing all the earlier values.
+Induction proves the assertion.
+\end{proof}
+
+For instance, let $a_1,\ldots,a_h$ have nonzero $s_{a_i}$
+and pairwise nonproportional $u_{a_i}$. For each $i$ take the
+product of $h-1$ linear forms, one vanishing on each other
+$u_{a_j}$ and nonzero on $u_{a_i}$. This separates their
+symmetric powers of degree $h-1$. All orders $n\ge h+1$ are
+therefore independent over $B_h$. This applies to the reciprocals
+of pairwise multiplicatively independent integers $m_i\ge3$, since
+$m_i$ and $m_i-1$ are coprime and both exceed one.
+
+\subsection{Three arguments at each point}
+Suppose the $s_a$, $a\in S$, are independent. At each point use
+\[
+ a,\qquad 1-a,\qquad \frac{a}{a-1}.
+\]
+Their exterior factors are $s_a$ up to sign and their classes
+in $V$ are $u_a,v_a,u_a-v_a$, respectively. In symmetric degree
+$j\ge2$ the three powers are independent, since the third has a
+nonzero mixed coefficient in the basis $u_a,v_a$. In degrees
+zero and one their ranks are one and two. Different points separate
+by the exterior factor. Consequently the relative ranks per point
+over $B_{n-1}$ are $1,2,3$ for $n=2$, $n=3$ and $n\ge4$,
+respectively. Taking the first argument at order two, the first two
+at order three and all three thereafter gives a single independent
+family over $B_1$. The subfamily of all orders at least four is
+independent over $B_3$.
+
+\subsection{Prime reciprocals}
+For every odd prime $p$,
+\begin{equation}\label{eq:prime-symbol}
+ s_{1/p}=-[p]\wedge[p-1].
+\end{equation}
+Prime classes are independent in $V$ by unique factorization.
+In a finite relation among \eqref{eq:prime-symbol}, let $p$ be
+the largest prime index with nonzero coefficient. For any prime
+$q\mid p-1$ the coordinate $[p]\wedge[q]$ occurs in this row
+alone, a contradiction. The three preceding arguments can thus be
+taken simultaneously for every odd prime as
+\[
+ \frac1p,\qquad \frac{p-1}{p},\qquad -\frac1{p-1}.
+\]
+At $a=1/2$ the exterior factor vanishes. In fact every binary
+path period there belongs to $B_1$. The weight $-2$ translation
+image on this path has dimension at most one by
+\eqref{eq:binary-map} and the trivial action on the source loops.
+Its brackets consequently vanish.
+
+One may also include the points $2^{-r}$ for all odd primes $r$
+along with the odd prime reciprocals. Their rows are
+$-r[2]\wedge[2^r-1]$. The integers $2^r-1$ are pairwise coprime,
+and every prime $q\mid 2^r-1$ has $\operatorname{ord}_q(2)=r$.
+In a finite relation take the largest prime $q$ in the supports
+of the rows with nonzero coefficient. If it occurs in a new row
+and also indexes a reciprocal row, then $r\mid q-1$. The coordinate
+$[q]\wedge[r]$ forces the reciprocal coefficient to vanish, since
+$r$ is odd. Now $[q]\wedge[2]$ isolates the unique new row
+containing $q$. If $q$ occurs only in a reciprocal row, the
+previous largest-prime argument applies. This proves independence
+of the enlarged family.
+
+\section{Binary iterated integrals}\label{sec:binary}
+
+\subsection{Lyndon words}
+Order the letters by $1<0$ and words lexicographically, placing
+a proper prefix first. A nonempty word is Lyndon if it is smaller
+than every nonempty proper suffix. Every binary Lyndon word of
+length at least two starts with $1$ and ends with $0$. On the
+interval $0<a<1$ its integral requires no regularization. For example,
+expanding $1/(1-t)$ and integrating term by term gives
+\[
+ H_{110}(a)=\sum_{0<j<l}\frac{a^l}{j l^2},
+ \qquad
+ H_{10100}(a)=\sum_{0<j<l}\frac{a^l}{j^2 l^3}.
+\]
+
+\begin{theorem}\label{thm:binary}
+Suppose $S\subset k\setminus\{0,1\}$ and the exterior classes
+$s_a$, $a\in S$, are linearly independent. For every $d\ge1$
+the family
+\begin{equation}\label{eq:binary-family}
+ \bigl\{H_w(a)\mid a\in S,\ w\ \text{Lyndon},\ |w|>d\bigr\}
+\end{equation}
+is algebraically independent over $B_d$.
+For all binary words on the chosen paths, the ideal of relations
+over $B_d$ is generated by the shuffle identities at each point,
+the empty-word identity and the prescribed values of words of
+length at most $d$. For finite $S$, the transcendence degree
+through length $N>d$ is
+\begin{equation}\label{eq:binary-count}
+ |S|\sum_{n=d+1}^{N}\ell_n(2),\qquad
+ \ell_n(v)=\frac1n\sum_{e\mid n}\mu(e)v^{n/e}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $S$ finite, and write $E=\Q X_0\oplus\Q X_1$.
+The maps \eqref{eq:binary-map} induce
+\[
+ \Phi_n\colon L_n(W^\vee)\longrightarrow
+        \bigoplus_{a\in S}L_n(E),\qquad
+ Z\longmapsto \bigl(L_n(f_a)Z\bigr)_{a\in S}.
+\]
+In degree two the coordinates relative to the bracket
+$[X_0,X_1]$ are the exterior rows up to sign. Thus $\Phi_2$
+is onto. Also $s_a\ne0$ implies that each $f_a$ is onto.
+
+Suppose $\Phi_j$ is onto for some $j\ge2$. Lift a vector in
+$L_j(E)$ supported at a single point $a$. Bracketing the lift
+with a generator whose image at $a$ is $X_0$ or $X_1$ gives
+the corresponding bracket supported at that same point. These
+brackets span $L_{j+1}(E)$. Indeed Jacobi rewrites
+$[[X,Y],Z]$ as $[X,[Y,Z]]-[Y,[X,Z]]$, decreasing the length
+of the left operand until it is a letter. This proves surjectivity
+in every degree $n\ge2$.
+
+The standard Lie bracketing of a Lyndon word $w$ has associative
+expansion $w$ plus a linear combination of strictly larger words
+of the same length \cite{MR}. Thus the Lyndon coefficient rows are
+independent on $L_n(E)$ by triangularity. Surjectivity of $\Phi_n$
+and Theorem~\ref{thm:symbol} give independence of all length $n$
+Lyndon values over $B_{n-1}$. Increasing $n$ as in
+Corollary~\ref{cor:classical-tails} gives \eqref{eq:binary-family}.
+
+For the ideal assertion take a formal variable for every word at
+each point. Quotienting by the shuffle identities and the unit
+identity gives the tensor product of the shuffle algebras of the
+individual points. Each is a polynomial algebra on its Lyndon
+words \cite{MR}. Its grading by length ensures that assigning the
+Lyndon words of length at most $d$ their values fixes every word
+of those lengths. The remaining polynomial variables have injective
+evaluation by \eqref{eq:binary-family}. Witt's formula for the number
+of Lyndon words gives \eqref{eq:binary-count}. Every relation for
+infinite $S$ involves only finitely many points.
+\end{proof}
+
+For one point the successive contributions are
+\[
+\begin{array}{c|rrrrrrrrr}
+ n &2&3&4&5&6&7&8&9&10\\ \hline
+ \ell_n(2)&1&2&3&6&9&18&30&56&99
+\end{array}
+\]
+and their sum is $224$. Thus $1/3,1/5,1/7,1/8$ together give
+$896$ independent values through length ten over $B_1$.
+The classical values are already included, since $10^{n-1}$
+is Lyndon for every $n\ge2$.
+
+\subsection{A basis for rational dilogarithms}
+For $P\ge2$ let $V_{\le P}\subset V$ be the rational span of
+the classes of primes at most $P$, and let $\pi(P)$ count these
+primes. Write $V_{<p}$ for the corresponding space with strict
+inequality. Say that a nonzero rational number is supported up to
+$P$ if all prime factors of its numerator and denominator are
+at most $P$.
+
+\begin{lemma}\label{lem:rational-symbol-basis}
+There are nested, effectively constructible finite sets
+$A_P\subset\Q\cap(0,1)$ with the following properties.
+For every $a\in A_P$ both $a$ and $1-a$ are supported up to
+$P$. The set contains $1/p$ for each odd prime $p\le P$,
+and the classes $s_a$, $a\in A_P$, form a basis of
+$\bigwedge^2 V_{\le P}$.
+\end{lemma}
+
+\begin{proof}
+Start with $A_2=\varnothing$. At a prime $p>2$ the previous
+rows span $\bigwedge^2 V_{<p}$. Identify
+\[
+ \bigwedge\nolimits^2 V_{\le p}\big/
+       \bigwedge\nolimits^2 V_{<p}
+       \ \simeq\ V_{<p},\qquad [p]\wedge v\longmapsto v.
+\]
+Take $1/p$ first, whose projection is $-[p-1]\ne0$.
+
+For each prime $q<p$ and each integer $1\le u<p$ write
+\[
+ qu=pk+v,\qquad 1\le v<p,\qquad 0\le k<q .
+\]
+If $k>0$ form the candidate
+$a=v/(qu)$, with $1-a=pk/(qu)$. Both are supported up to
+$p$. Expanding their exterior product shows that the projected
+row is
+\[
+ [q]+[u]-[v].
+\]
+For $k=0$ this expression vanishes, so no candidate is needed.
+For fixed $q$, multiplication by $q$ permutes the nonzero
+residues modulo $p$. Summing the displayed rows over $u$
+therefore gives $(p-1)[q]$. The candidates span $V_{<p}$.
+
+Retain $1/p$ and scan the candidates in increasing order of
+$(q,u)$, keeping each row that increases the projected rank.
+After $\pi(p)-1$ rows at this stage the quotient has a basis.
+Together with the previous rows this gives the required basis at
+$p$. Leave the set unchanged between consecutive primes.
+\end{proof}
+
+\begin{corollary}\label{cor:rational-basis}
+The dilogarithms $\Li_2(a)$, $a\in A_P$, form
+a transcendence basis over $B_1$ of the field generated over
+$B_1$ by all rational dilogarithms whose arguments and complements
+are nonzero and supported up to $P$. This field is purely
+transcendental of degree $\binom{\pi(P)}2$. At the same selected
+points the transcendence degree over $B_d$ of all binary words
+through length $N>d$ is
+\[
+ \binom{\pi(P)}2
+ \sum_{n=d+1}^{N}\frac1n\sum_{e\mid n}\mu(e)2^{n/e}.
+\]
+\end{corollary}
+
+\begin{proof}
+Every allowed exterior row lies in $\bigwedge^2 V_{\le P}$.
+By Lemma~\ref{lem:rational-symbol-basis} it has a unique expansion
+in the selected rows. Theorem~\ref{thm:symbol} and
+Corollary~\ref{cor:classical-rank} make the corresponding
+dilogarithm an affine-linear expression over $B_1$ in the selected
+values, which are independent. The second formula follows from
+Theorem~\ref{thm:binary} and $|A_P|=\binom{\pi(P)}2$.
+\end{proof}
+
+Taking the union over $P$ gives a basis for all rational
+arguments. At these points all Lyndon values of length at least
+three remain jointly independent over the field generated by
+$B_1$ and every algebraic-argument dilogarithm, since this field
+is contained in $B_2$.
+
+More generally, extend the selected rational rows to a maximal
+independent family of rows $s_a$ among $a\in k\setminus\{0,1\}$.
+Every actual row is a finite rational linear combination of that
+family. The same affine-linear elimination gives a purely
+transcendental extension of $B_1$ for the field of all
+algebraic-argument dilogarithms. This argument requires only
+maximality among the rows that occur.
+
+\section{Depth with no restriction on weight}\label{sec:depth}
+
+\subsection{The coefficient field}
+Fix $d\ge 1$. We count the nonzero internal letters of an iterated
+integral, with multiplicity, and call their number its depth. Let $D_d$
+be the algebraic closure in $\C$ of the field over $k$ generated
+by $T$, all pure periods, all periods of $1$-motives and all the
+iterated integrals of Section~\ref{sec:symbol} of depth at most $d$. We allow the
+same paths and tangential regularizations as there. In particular $D_d$
+contains all multiple polylogarithms of depth at most $d$ at algebraic
+arguments. There is no bound on the weight or on the number of factors
+in a product.
+
+\begin{lemma}\label{lem:depth}
+Under \textup{(R)} we have $D_d\subseteq C_d$.
+\end{lemma}
+
+\begin{proof}
+The assertion for pure periods and $1$-motives follows from the width
+of the weight filtration. For an integral with word $w$, take the
+subspace of the truncated path coordinate space spanned by the
+subsequences of $w$, including the empty word. The groupoid action
+of \cite[\S\S 3--4]{DG} and \cite[Theorem 3.3]{Gon} preserves this
+subspace, by the subsequence formula of Section~\ref{sec:symbol}.
+
+In the canonical graded realization an infinitesimal unipotent action
+of Tate degree $j$ deletes a single gap of length $j$. For $j\ge2$
+a gap consisting of zeros contributes nothing. Indeed, if $G_{u,v}$
+is the transforming series between the endpoints of the gap, shuffle gives
+\[
+   G_{u,v}[0^j]=\frac{G_{u,v}[0]^j}{j!},
+\]
+whose differential at the identity vanishes. This also holds for
+tangential endpoints. Thus every surviving term loses at least one
+nonzero letter. A product of $d+1$ actions of Tate degrees at least
+two kills the whole subspace. In particular
+$\gamma_{d+1}(W_{-4}\g)$ acts trivially on this system.
+The weight filtration on the endomorphisms is intrinsic, so the identity
+passes through comparison by \textup{(R)}. The original integral is a
+period of this system.
+\end{proof}
+
+Already $D_1$ contains every classical polylogarithm at an algebraic
+argument. For $n\ge2$, the roots of unity filter gives
+\[
+ \sum_{\substack{j>0\\j\equiv b\pmod q}}\frac{1}{j^n}
+ =\frac{1}{q}\sum_{h=0}^{q-1}
+   e^{-2\pi ihb/q}\Li_n(e^{2\pi ih/q}).
+\]
+Consequently $D_1$ contains the values $L(n,\chi)$, the Hurwitz
+values $\zeta(n,x)$ for positive rational $x$, and all polygamma
+values of positive order at such $x$. Indeed, multiply the progression
+sum by $q^n$ and adjust finitely many terms for a rational shift.
+At $n=1$ the same Fourier expansion applies to periodic coefficients
+of mean zero, since the constant Fourier coefficient vanishes.
+
+\subsection{Runs of ones}
+Write $r(w)$ for the number of maximal nonempty strings of ones in a
+binary word $w$. We retain the order $1<0$.
+
+\begin{theorem}\label{thm:blocks}
+Assume \textup{(O)} and \textup{(R)}. For $S$ as in
+Theorem~\ref{thm:binary}, the family
+\[
+  \{H_w(a)\mid a\in S,\ w\text{ binary Lyndon},\ r(w)>d\}
+\]
+is algebraically independent over $\acl(C_d B_1)$.
+In particular the coefficients may include all ordinary multiple zeta
+values.
+\end{theorem}
+
+\begin{proof}
+Work with finitely many points and lengths. Put
+$L=L(X_1,X_0)$ and $\Delta=[L,L]$. By the proof of
+Theorem~\ref{thm:binary}, each homogeneous element of $\Delta$
+can be realized at one point and made zero at the others, on the
+associated graded, by a linear combination of brackets of at least two
+weight $-2$ lifts. These combinations kill all the chosen $B_1$
+systems and lie in $W_{-4}\g$. A bracket of $r>d$ such
+combinations therefore fixes the chosen $C_d$ systems as well.
+
+Every nonsingleton binary Lyndon word is uniquely a product of blocks
+$1^a0^b$, $a,b\ge1$. Each block is Lyndon. Order the blocks
+lexicographically as binary words. Concatenation preserves the order of
+block sequences. Indeed, if the first unequal blocks are related by
+proper prefix, the longer block continues with zero, while the shorter
+side either ends or continues with $1<0$. Comparison with the suffixes
+starting at block boundaries now shows that the block sequence of $w$
+is Lyndon.
+
+Take the standard Lyndon bracketing of the sequence of blocks and
+substitute the standard Lie bracket of each block. The resulting
+element of $\gamma_{r(w)}\Delta$ has least associative word $w$
+with coefficient one. At each bracket the two leading concatenations
+are in the prescribed order, and replacing a leading term by a later
+one preserves its binary length. This proves the assertion by induction.
+
+At each point and length the resulting coefficient matrix is triangular
+with diagonal one. A direction of length $n$ kills shorter coordinates,
+and on length $n$ the comparison contributes the common nonzero Tate
+factor of Section~\ref{sec:symbol}. Ordering by length, point and word gives a
+Jacobian of full rank. Lemma~\ref{lem:orbit} proves the assertion.
+\end{proof}
+
+For $2\le n_1<\cdots<n_r$ the word
+$10^{n_1-1}\cdots10^{n_r-1}$ is Lyndon with $r$ blocks.
+For $0<a<1$ its value is
+\[
+  \sum_{0<k_1<\cdots<k_r}
+       \frac{a^{k_r}}{k_1^{n_1}\cdots k_r^{n_r}} .
+\]
+Taking $r=d+1$ gives examples at the first depth above the bound.
+The run condition is sufficient for independence. We make no claim
+that the remaining words reduce over $D_d$.
+
+\section{Multiple zeta values}\label{sec:mzv}
+
+Throughout this section assume \textup{(O)}, \textup{(R)} and
+\textup{(Z)}. Write $U_{\Z}$ for the unipotent radical of
+the mixed Tate group over $\Z$. Its Lie algebra
+$\mathfrak u_{\Z}$ is free, with one generator in each odd
+Tate degree \(3,5,7,\ldots\). We always work through a finite weight
+bound, taking the quotient by Lie degrees above the bound.
+
+By density and the common weight splitting, each homogeneous element
+of $\mathfrak u_{\Z}$ lifts to the joint arithmetic Lie
+algebra in the same weight. The lifts have weight at most $-6$.
+Their brackets of length $d+1$ fix every chosen $C_d$ system and
+project onto a spanning set of
+$\gamma_{d+1}\mathfrak u_{\Z}$. This gives the full subgroup
+$\gamma_{d+1}U_{\Z}$ by exponentiation. We may transport this
+subgroup through comparison since the lower central series is
+characteristic. The argument does not require comparison to preserve
+the individual homogeneous generators.
+
+\subsection{A family of prescribed ordinary depth}
+Use increasing summation indices and write $a^r$ in an index tuple
+for $r$ copies of $a$.
+
+\begin{theorem}\label{thm:sharp}
+Fix an odd $a\ge3$. The values
+\[
+   Z_{r,m}=\zeta(a^r,m),\qquad r\ge d,\quad m>a\text{ odd},
+\]
+are jointly algebraically independent over $C_d$. The family of
+Theorem~\ref{thm:blocks} may be included simultaneously.
+\end{theorem}
+
+\begin{proof}
+On the depth graded space of totally odd motivic values let
+$\partial_b$ be Brown's operation of odd weight $b\ge3$.
+We use the same symbols for the values and their motivic classes
+during the calculation. Extracting coefficients in the Ihara action
+immediately before (11.2) of \cite[\S 11]{BrownDepth} gives an initial
+term deleting $n_1$ when $n_1=b$. For each adjacent pair
+$(n_i,n_{i+1})$ there is a term replacing it by $n_i+n_{i+1}-b$
+with coefficient
+\[
+    \binom{b-1}{n_{i+1}-1}-\binom{b-1}{n_i-1}.
+\]
+Indeed the two terms come from omitting the two neighboring variables,
+and the exponents extracted are even. Terms with impossible exponents
+are discarded.
+
+Equal adjacent indices give zero. In $\partial_a Z_{r,m}$ the
+initial deletion cancels the final pair. Hence
+\[
+ \partial_a Z_{r,m}=0,\qquad
+ \partial_m Z_{r,m}=
+  \left(1-\binom{m-1}{a-1}\right)\zeta(a^r),\qquad
+ \partial_a^r\zeta(a^r)=1.
+\]
+In the expanded commutator only the term with $\partial_m$ acting
+first survives. Thus
+\[
+  \bigl((\ad\partial_a)^r\partial_m\bigr) Z_{r,m}
+           =1-\binom{m-1}{a-1}\ne0 .
+\]
+This gives the terminal scalar for the full action. All terms of
+strictly lower depth are killed by $r+1$ depth lowering operations,
+and the total weight removed is $ra+m$. Passing to the comparison
+coordinates changes the scalar at most by a nonzero normalization.
+
+These brackets lie in $\gamma_{d+1}\mathfrak u_{\Z}$.
+Longer brackets kill smaller depths. At fixed depth a bracket of
+larger weight kills a value of smaller weight, and $ra+m$ distinguishes
+the indices $m$. In order of depth and then weight the Jacobian is
+triangular with nonzero diagonal. Lemma~\ref{lem:orbit} applies.
+Finally all the $Z_{r,m}$ belong to $B_1$, so
+Theorem~\ref{thm:blocks} permits the simultaneous adjunction.
+\end{proof}
+
+Taking $S=\{1/p\mid p\text{ an odd prime}\}$ in
+Theorem~\ref{thm:blocks} gives the sums in \eqref{eq:sums}.
+Thus Theorem~\ref{thm:sharp} and Lemma~\ref{lem:depth} prove
+Theorem~\ref{thm:C}. For $a=3$ and $m=5$ the scalar is $-5$
+for every $r\ge1$.
+The theorem fixes $a$ throughout the family.
+
+\subsection{The Hoffman level}
+Let $\mathcal L=\operatorname{Lyn}(3<2)$ and put
+$\ell(w)=\#_3(w)$. Write $F_Z$ for the algebraic closure of the
+field generated over $k$ by $T$ and all multiple zeta values.
+
+\begin{theorem}\label{thm:brown}
+The family $\{\zeta(w)\mid w\in\mathcal L,\ \ell(w)>d\}$ is
+algebraically independent over $C_d$, jointly with the family of
+Theorem~\ref{thm:blocks}. Moreover,
+\[
+ F_Z\cap C_d
+ =\acl\bigl(k(T,\{\zeta(w)\mid w\in\mathcal L,\
+                                     \ell(w)\le d\})\bigr).
+\]
+For $d=1$ the intersection is generated up to algebraic closure by
+$T$ and the single odd zeta values. In this case one may replace
+$C_1$ by $D_1$ in the intersection.
+\end{theorem}
+
+\begin{proof}
+Brown's polynomial generators are the motivic Lyndon values on
+$3<2$ \cite[Theorem 8.1]{Brown12}. After adjoining the invertible
+Tate coordinate $\tau$, the generator of weight two is replaced
+using $\zeta^{\mathfrak m}(2)=-\tau^2/24$. The remaining generators
+give polynomial coordinates on the unipotent torsor at $\tau=T$.
+By \cite[Lemma 5.5]{Brown12} each odd generating derivation lowers
+level by at least one. The subrepresentation generated by a word of
+level at most $d$ is therefore killed by
+$\gamma_{d+1}\mathfrak u_{\Z}$. Its period belongs to $C_d$
+by \textup{(R)}.
+
+Truncate at Tate degree $N$. At fixed Tate coordinate the remaining
+Lyndon coordinates of weights through $N$ are coordinates on this
+truncated torsor. Indeed in graded exponential coordinates a function
+of weight $n$ uses only Lie degrees through $n$, and conversely
+each exponential coordinate of degree $n$ is a polynomial in generators
+of weights through $n$. One may make these graded comparisons before
+specializing $\tau$.
+
+By \cite[Lemma 8.4]{Brown12} the substitution
+$2j+1\mapsto 3\,2^{j-1}$, $j\ge1$, bijects the odd Lyndon
+words with the Hoffman Lyndon words other than the singleton $2$,
+preserving weight and taking length to level. The free Lie basis thus
+counts exactly $\dim\gamma_{d+1}\mathfrak u_{\Z}$ coordinates
+of level greater than $d$ in the truncation. The corresponding
+subgroup acts freely on the torsor and fixes the lower coordinates.
+Its tangent space therefore fills the tangent space of the fibre of
+the lower coordinates at every point. Lemma~\ref{lem:orbit} proves
+independence, and Theorem~\ref{thm:blocks} applies as before.
+
+For the intersection, let $E$ be the field on the right and $Y$
+the higher coordinates. If $x\in C_d$ is algebraic over $E(Y)$,
+clear denominators and compare coefficients in $Y$. Independence
+over $C_d$ gives a nonzero polynomial over $E$ vanishing at $x$,
+so $x\in E$. For $d=1$ the triangular change following
+\cite[Theorem 3.1]{Brown14} replaces the level one generators by
+the odd single zeta values. They all belong to $D_1$.
+\end{proof}
+
+For $d=1$ the higher generators include $\zeta(3,3,2)$,
+$\zeta(3,3,2,2)$ and $\zeta(3,3,3,2)$. Theorems~\ref{thm:sharp}
+and~\ref{thm:brown} give alternative selections. Hoffman level and
+ordinary depth are distinct filtrations.
+
+\section{An exact intersection at a sixth root of unity}\label{sec:deligne}
+
+Assume \textup{(O)}, \textup{(R)} and \textup{(M)} for the unramified
+mixed Tate category over the Eisenstein integers. Set $\xi=e^{\pi i/3}$.
+In this section we follow Deligne and use decreasing summation indices,
+\[
+ L_w(\xi)=\sum_{k_1>\cdots>k_r\ge1}
+  \frac{\xi^{k_1}}{k_1^{n_1}\cdots k_r^{n_r}},
+ \qquad w=(n_1,\ldots,n_r),\quad n_i\ge2 .
+\]
+Let $\mathcal L_6$ denote the Lyndon words for the order
+\(2\succ3\succ4\succ\cdots\). Thus $(3,2)\in\mathcal L_6$.
+Put $F_6=\acl(k(T,\{L_w(\xi)\mid w\in\mathcal L_6\}))$.
+
+\begin{theorem}\label{thm:deligne}
+The values $L_w(\xi)$ for $w\in\mathcal L_6$ of length
+$|w|>d$ are jointly algebraically independent over $C_d$, hence
+over $D_d$. One may include the family of Theorem~\ref{thm:blocks}.
+Furthermore
+\[
+ F_6\cap D_d=F_6\cap C_d
+ =\acl\bigl(k(T,\{L_w(\xi)\mid w\in\mathcal L_6,\
+                                     |w|\le d\})\bigr).
+\]
+In weight $N$ and length $r>d$ the number of new variables is
+\[
+ [t^N z^r]\sum_{j\ge1}\frac{\mu(j)}{j}
+ \log\!\left(\frac{1}{1-z^jt^{2j}/(1-t^j)}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+The unramified unipotent Lie algebra is free on one generator
+in every Tate degree $n\ge2$, with no degree one generator.
+Deligne's motivic polynomial coordinates are the Tate coordinate
+and the stated Lyndon values, by \cite[\S\S 8.5--8.9]{Deligne}
+and \cite[Theorem 2.2 and Remarks 2.3, 2.5]{PS}. Here we use the
+motivic statement only.
+
+Every homogeneous Lie direction lifts in weight at most $-4$.
+As in Section~\ref{sec:mzv}, the full $(d+1)$-st lower central
+subgroup is available while fixing the $C_d$ systems. The cut
+calculation of Lemma~\ref{lem:depth} shows that it fixes all
+coordinates of length at most $d$. Through every weight bound,
+the free Lie basis counts exactly as many Lyndon words of length
+greater than $d$ as the dimension of this subgroup. Its free
+action on the torsor at fixed Tate coordinate gives full tangent
+rank on the higher coordinates, as in Theorem~\ref{thm:brown}.
+This proves independence. The counting formula is Witt's formula
+for the alphabet with series $zt^2/(1-t)$.
+
+The lower coordinates belong to $D_d$ by their defining iterated
+integrals. The coefficient comparison in Theorem~\ref{thm:brown}
+gives both intersections. Finally the absence of degree one places
+this whole unramified period field in $B_1$, so that
+Theorem~\ref{thm:blocks} gives the simultaneous assertion.
+\end{proof}
+
+In particular $L_{(3,2)}(\xi)$ is transcendental over the field
+generated by all classical polylogarithms at algebraic arguments.
+The sixth root and ordinary multiple zeta families have overlapping
+motivic fields. The two complete lists are therefore used separately.
+
+\section{The relative group for a field of periods}\label{sec:general}
+
+We return to the coefficient field $\Ks$ of Theorems~\ref{thm:A} and~\ref{thm:B}. Throughout this section assume \textup{(O), (R), (M), (Z)}. Take a finite list of mixed Tate objects over a number field of weight widths at most $2N$. Enlarge the list by the Tate line and a faithful system for the unramified group over $\Z$ truncated in degrees $\le N$. Such a system comes from the graded regular representation: the functions of degrees $0,\ldots,N$ are stable under translation by the graded coproduct and include exponential coordinates in every one of these degrees. They give a representation of width at most $2N$ up to duality and twist.
+
+Let $\mathfrak u$ be the unipotent Lie image on this enlarged system. Write $\rho$ for projection to the unramified Lie algebra $\mathfrak u_{\Z,\le N}$. We use Brown's generation theorem \cite{Brown12,Brown14}. Surjectivity onto the unramified group also follows on free generators: restriction of rational extension classes is injective by transfer, and surjectivity on the abelianization suffices for a nilpotent Lie algebra.
+
+\begin{theorem}\label{thm:general}
+For every finite mixed Tate system as above the conclusions of Proposition~\ref{prop:fiber} hold over $\Ks$ with
+\begin{equation}\label{eq:basic-ideal}
+               I=[\mathfrak u,\mathfrak u]\cap\ker\rho .
+\end{equation}
+In particular, \eqref{eq:generic-rank} computes the relative transcendence degree of any finite list of rational expressions in these periods, including any finite set of multiple polylogarithms.
+\end{theorem}
+\begin{proof}
+Fix a homogeneous element of $I$ of degree $j\le N$. Write it as a sum of brackets of positive-degree elements, each bracket of degree $j$. Lift the operands homogeneously in a joint system containing the finite coefficient list. The resulting sum kills pure and $1$-motive systems by width and single extensions by commutativity. On the unramified part the sum projects to zero through degree $N$. It therefore acts by zero on \emph{every} unramified coefficient system in the joint list, even one of larger weight width: the map from the full unramified Lie algebra to its truncation is injective in degree $j$. This verifies the first condition of Proposition~\ref{prop:fiber}.
+
+For the second condition, the quotient embeds into the product of the abelianized unipotent quotient with Tate and the unramified group. A faithful representation is obtained by restricting faithful representations of these two factors and taking their sum. The first has entries generated by single extensions and Tate, the second by multiple zeta values and Tate. This proves the assertion.
+\end{proof}
+
+\subsection{Recovering the Lie algebra}
+The same regulators as in Section~\ref{sec:regulator} suffice for the general formula. For a simultaneous comparison $P_\sigma$ in canonical graded coordinates take
+\[
+ R_j^\sigma=\left(\log(\overline P_\sigma^{-1}P_\sigma D)\right)_j ,
+\]
+where $D$ acts by $(-1)^m$ on $\Q(-m)$ and the subscript denotes the homogeneous Lie component. Then for $j\ge2$,
+\begin{equation}\label{eq:allregs}
+ \mathfrak u_j=\sum_{a=1}^{j-1}[\mathfrak u_a,\mathfrak u_{j-a}]
+                         +\spn_{\C}\{R_j^\sigma:\sigma:F\hookrightarrow\C\}.
+\end{equation}
+Indeed the proof of Lemma~\ref{lem:classical-derived} on the abelian quotient uses only the two-dimensional representations attached to its dual and the real regulator injection. It applies without change to any finite mixed Tate image. The degree-one input is given by the Kummer extensions between adjacent graded pieces. Thus \eqref{eq:basic-ideal} and \eqref{eq:allregs} separate the calculation into bracket operations and single-extension regulators. For an arbitrary presentation one must of course specify the tensor identifications of the graded and Betti bases to express the desired entries as functions on the torsor.
+
+For the classical polylogarithm representation all higher rows commute. Every bracket in its derived image can therefore be obtained with a degree-one operand, which already maps to zero on the unramified part. This explains the simpler group used in Theorem~\ref{thm:B}.
+
+\subsection{Counting the independent periods}
+Let $F$ be a number field of signature $(r_1,r_2)$, $S$ a finite set of finite places, and $v=\operatorname{rank}\mathcal O_{F,S}^{\times}$. Write $P_N$ for the field over $k(T)$ generated by all periods of $\MT(\mathcal O_{F,S})$ of weight width at most $2N$. Its full graded Lie algebra $L$ is free with generating series
+\[
+ a(t)=vt+A(t),\qquad A(t)=\frac{r_2t^2+(r_1+r_2)t^3}{1-t^2}.
+\]
+These are the rational extension ranks in \cite[Section 2]{DG}. Write $a^0(t)=t^3/(1-t^2)$ for the unramified series over $\Z$. For a series $f$ of positive degrees define $l_j(f)$ by
+\[
+     \prod_{j\ge1}(1-t^j)^{-l_j(f)}=(1-f(t))^{-1}.
+\]
+The Poincaré--Birkhoff--Witt theorem identifies $l_j(f)$ with the dimension in degree $j$ of the corresponding free Lie algebra.
+
+\begin{corollary}\label{cor:counts}
+The extension $\Ks P_N/\Ks$ is purely transcendental of degree
+\[
+ \sum_{j=1}^N\left(l_j(a)-l_j(a^0)-[t^j](a-a^0)\right).
+\]
+Its intersection satisfies
+\[
+ \Ks\cap\acl(P_N)=\acl\big(k(T,\mathcal E_{\le N},\mathcal Z_{\le N})\big),
+\]
+where $\mathcal E_{\le N}$ consists of the single extension periods in this category through degree $N$, and $\mathcal Z_{\le N}$ consists of the multiple zeta values through weight $N$.
+\end{corollary}
+\begin{proof}
+The regular representation construction identifies $P_N$ with the period field of the degree-$N$ truncation: conversely any homogeneous operator of larger degree kills a representation of width at most $2N$. The derived Lie algebra maps onto the unramified derived algebra, so its kernel has dimension in degree $j$ equal to the difference of the two derived dimensions. The quotient field in Proposition~\ref{prop:fiber} is precisely the indicated compositum, by the two quotient maps and their joint faithfulness modulo $I$.
+\end{proof}
+
+For example, $\MT(\Z[1/2])$ has one generator in degree one in addition to the odd generators. The difference of the two derived dimensions first becomes nonzero in degree four, the bracket of degrees one and three. Thus the half argument in Theorem~\ref{thm:A} already supplies the first independent coordinate of this entire category over $\Ks$. For the unramified category over $\Z$ the relative count is zero in every degree, as it must be.
+
+\subsection{Other coefficient fields}
+The same calculation applies to any collection of multilinear Lie identities on prescribed negative weights. Form the coefficient field as in \eqref{eq:laws} and take the ideal $I$ generated by all evaluations of the left sides of the identities in $L$. Each such evaluation lifts to an operator killing the chosen coefficient blocks, as do its brackets with all other operators. Conversely every representation of the quotient satisfies the identities, so its entries belong to the coefficient field. Proposition~\ref{prop:fiber} applies through every truncation. Hence the relative contribution through $N$ is $\sum_{j\le N}\dim I_j$.
+
+For $B_d$ let $b_j=\dim I_j$. With $\ell_j(v)=l_j(vt)$ one obtains
+\begin{equation}\label{eq:series}
+ \prod_{j\ge1}(1-t^j)^{-b_j}
+ =\frac{\displaystyle\prod_{j=1}^d(1-t^j)^{\ell_j(v)}-A(t)}
+              {1-vt-A(t)} .
+\end{equation}
+Indeed $L/I$ is the free product of the free class-$d$ nilpotent Lie algebra on the degree-one letters and the free Lie algebra on the remaining letters, by the presentations. Enveloping algebras preserve free products. For augmented graded algebras the inverse Hilbert series of a free product is the sum of the two inverse series minus one, by the decomposition into alternating products of augmentation ideals. Apply the Poincaré--Birkhoff--Witt theorem and divide the series for $L$ by that of the quotient. This proves \eqref{eq:series}. In particular, $b_{d+1}=\ell_{d+1}(v)$, whereas $b_j=0$ for all $j$ if $v\le1$. This last equality explains why one must distinguish $B_1$ from $\Ks$.
+
+For $C_d$, set $J=L_{\ge2}$. It is a free Lie algebra by the Shirshov--Witt theorem. Its homogeneous generators have series
+\[
+              R(t)=1-\frac{1-vt-A(t)}{(1-t)^v},
+\]
+since $L/J$ is abelian on the degree-one letters and the enveloping algebra of $J$ is a tensor algebra. The ideal in question is $\gamma_{d+1}J$, already an ideal of $L$ by Jacobi. Thus the relative dimensions count Lyndon words of length greater than $d$ in the alphabet with series $R$:
+\[
+ \dim I_n=\sum_{r>d}[t^nz^r]\sum_{j\ge1}\frac{\mu(j)}j
+                 \log\frac{1}{1-z^j R(t^j)} .
+\]
+Over $D_d$ this gives a lower bound. Equality in general would require further information on the depth filtration.
+
+\section{A joint family and an exponential consequence}
+
+We give one family over $k$ to make explicit which of the preceding assertions can be combined. In this section retain the hypotheses of Section~\ref{sec:general}. Write $\mathcal A$ for any set of algebraic points with independent exterior symbols as in Theorem~\ref{thm:binary}.
+\begin{corollary}\label{cor:joint}
+The following numbers, taken together, are algebraically independent over $k$:
+\begin{enumerate}
+\item $\pi$ and $\log p$ for every prime $p$;
+\item $\zeta(2j+1)$ for $j\ge1$ and $\zeta(w)$ for all Lyndon words on $3<2$ with at least two threes;
+\item $\Li_n(1/2)$ for $n\ge4$;
+\item $H_w(a)$ for $a\in\mathcal A$ and binary Lyndon words $w$ of length at least two, with $1<0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The cyclotomic image is infinite, so \eqref{eq:orbit} gives transcendence of $T$. Over $T$ use the unramified group and Brown's polynomial generators, replacing the generators with one three by the odd single zeta values as in \cite[Theorem 3.1 and the following discussion]{Brown14}. Lemma~\ref{lem:kummer} adds the logarithms, since the degree-one lifts act trivially on the unramified group. All the numbers so far belong to $\Ks$. Theorem~\ref{thm:A} adds the half argument. Now all three lists belong to $B_1$: the degree-one image at $1/2$ has dimension one, since the two Kummer classes agree. Theorem~\ref{thm:binary} finishes the proof.
+\end{proof}
+
+For instance, take $\mathcal A$ to consist of all odd prime reciprocals. Since
+$H_{10^{n-1}}(a)=\Li_n(a)$, the corollary contains, in particular, the joint family
+\[
+ \pi,\quad (\log p)_{p\ {\rm prime}},\quad
+ (\zeta(2j+1))_{j\ge1},\quad
+ (\Li_n(1/2))_{n\ge4},\quad
+ (\Li_n(1/p))_{\substack{p>2\ {\rm prime}\\ n\ge2}}.
+\]
+The last order restrictions are essential: the lower values at $1/2$ and all first-order values at $1/p$ are already in the field generated by the first three lists.
+
+\subsection{Exponentials}
+For this application only, assume in addition the inputs of \cite[Theorem 8.2]{LL}, including the comparison estimates there. Write $F_{\rm KZ}$ for the algebraic closure of the field of ordinary periods and $\mathcal L_{\exp}=\{x\in\C:\exp x\in k^\times\}$. The result we use says that if each $x_i$ is algebraic over $F_{\rm KZ}(e^{x_1},\ldots,e^{x_s})$, the transcendence degree of these exponentials over $F_{\rm KZ}$ equals the rational rank of the $x_i$ modulo $\mathcal L_{\exp}$.
+
+Let $Y$ consist of the last two lists of Corollary~\ref{cor:joint}. All iterates
+\[
+        \exp^{\circ h}(M),\qquad h\ge1,\qquad
+        M\ \text{a monomial in }Y\text{, including }1,
+\]
+are algebraically independent over $F_{\rm KZ}$. Indeed $Y$ is independent over the field of algebraic logarithms by the same proof. Distinct monomials are therefore linearly independent modulo $\mathcal L_{\exp}$, using Hermite--Lindemann for the constant monomial. Apply the quoted result first to any finite list of these periods. At each subsequent step take all arguments through the previous height. Each positive-height argument is itself a preceding endpoint, and independence of those endpoints over $F_{\rm KZ}\supset\mathcal L_{\exp}$ gives the new rational rank. This proves the assertion by induction.
+
+\medskip
+\noindent\textbf{Open questions.}
+Can one compute the ranks of Section~\ref{sec:regulator} using only algebraic operations on the arguments? When does the relative dimension over $C_d$ remain unchanged over $D_d$? The latter question asks for a comparison of two filtrations and is not answered by the independence of the explicit families above.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+We used ChatGPT to develop and check the arguments and to draft this paper.
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Brown12}
+F.~Brown, \href{https://doi.org/10.4007/annals.2012.175.2.10}{Mixed Tate motives over $\Z$},
+Ann. of Math. (2) \textbf{175} (2012), no.~2, 949--976.
+
+\bibitem{Brown14}
+F.~Brown, \href{https://www.ihes.fr/~brown/MotivicPeriodsandP1minus3pointsv3.pdf}{Motivic periods and $\mathbb P^1\setminus\{0,1,\infty\}$},
+in Proceedings of the International Congress of Mathematicians (Seoul, 2014),
+vol.~II, Kyung Moon Sa, Seoul, 2014, 309--332.
+
+\bibitem{BrownDepth}
+F.~Brown, \href{https://doi.org/10.1112/S0010437X20007654}{Depth-graded motivic multiple zeta values},
+Compos. Math. \textbf{157} (2021), no.~3, 529--572.
+
+\bibitem{Deligne}
+P.~Deligne, \href{https://www.numdam.org/item/PMIHES_2010__112__101_0.pdf}{Le groupe fondamental unipotent motivique de $\mathbb G_m-\mu_N$, pour $N=2,3,4,6$ ou $8$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{112} (2010), 101--141.
+
+\bibitem{DG}
+P.~Deligne and A.~B.~Goncharov,
+\href{https://doi.org/10.1016/j.ansens.2004.11.001}{Groupes fondamentaux motiviques de Tate mixte},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{38} (2005), no.~1, 1--56.
+
+\bibitem{DF}
+C.~Dupont and J.~Fres\'an,
+\href{https://epiga.episciences.org/15277/pdf}{A construction of the polylogarithm motive},
+\'Epijournal G\'eom. Alg\'ebrique \textbf{9} (2025), article no.~3.
+
+\bibitem{Goel}
+D.~Goel, Grothendieck's (1966) period conjecture holds for mixed Tate motives
+over every number field, preprint, \href{https://hexagonmath.org/2612.01575v1}{Hexagon 2612.01575v1} (2026).
+
+\bibitem{Goel-Ab}
+D.~Goel, The Rohrlich--Lang conjecture holds; abelian and mixed Tate
+periods are disjoint, preprint, \href{https://hexagonmath.org/2612.01638v1}{Hexagon 2612.01638v1} (2026).
+
+\bibitem{Gon}
+A.~B.~Goncharov, \href{https://arxiv.org/abs/math/0208144}{Galois symmetries of fundamental groupoids and noncommutative geometry},
+Duke Math. J. \textbf{128} (2005), no.~2, 209--284.
+
+\bibitem{HM}
+R.~Hain and M.~Matsumoto, \href{https://doi.org/10.1017/S1474748018000130}{Universal mixed elliptic motives},
+J. Inst. Math. Jussieu \textbf{19} (2020), no.~3, 663--766.
+
+\bibitem{KRS}
+A.~Kupers, D.~Rudenko and I.~Sierra, Mixed Tate motives over number fields,
+preprint, \href{https://arxiv.org/abs/2608.26392v1}{arXiv:2608.26392v1} (2026).
+
+\bibitem{Lewin}
+L.~Lewin, Polylogarithms and Associated Functions, North-Holland, New York, 1981,
+\href{https://www.experimentalmath.info/othersites/Lewin-polylog.pdf\#page=11}{Appendix A.2.6, formula~(1), p.~296}.
+
+\bibitem{LL}
+C.~D.~Long and A.-A.~Le Blanc, A relative Schanuel theorem over fields of periods,
+preprint, \href{https://hexagonmath.org/2612.01535v1}{Hexagon 2612.01535v1} (2026).
+
+\bibitem{MR}
+G.~Melan\c{c}on and C.~Reutenauer,
+\href{https://doi.org/10.4153/CJM-1989-025-2}{Lyndon words, free algebras and shuffles},
+Canad. J. Math. \textbf{41} (1989), no.~4, 577--591.
+
+\bibitem{OAI-H}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{Adelic comparison for tensors and Hodge filtrations},
+preprint, December 11, 2026 edition.
+
+\bibitem{OAI-Z}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values},
+preprint, December 11, 2026 edition.
+
+\bibitem{OAI-T}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry},
+preprint, December 11, 2026 edition.
+
+\bibitem{OAI-O}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods},
+preprint, December 11, 2026 edition.
+
+\bibitem{OAI-S}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{Schanuel's conjecture},
+preprint, December 11, 2026 edition.
+
+\bibitem{PS}
+E.~Panzer and O.~Schnetz, \href{https://arxiv.org/abs/1603.04289}{The Galois coaction on $\phi^4$ periods},
+Commun. Number Theory Phys. \textbf{11} (2017), no.~3, 657--705.
+
+\bibitem{Zhang}
+J.~Zhang, A conditional proof of the transcendence of odd zeta values and rational
+approximations by polynomial division, preprint, \href{https://hexagonmath.org/2612.01560v1}{Hexagon 2612.01560v1} (2026).
+
+\end{thebibliography}
+\end{document}
